@@ -1,0 +1,41 @@
+Контрольный запуск в виртуальной машине QEMU, Alpine Linux x86-64.
+Времена зависят от эмуляции. Показаны две итоговые таблицы.
+
+Участников: 4, символов на участника: 2000, фаз барьера: 100
+Stopwatch. Медианы пяти измерений, мс
+Язык  Примитив       Stopwatch   Внутреннее время
+CPP   Mutex           8.923300          5.424593
+CPP   Semaphore       6.737600          4.413649
+CPP   SpinLock        5.924300          3.366254
+CPP   Monitor        17.414700         13.978150
+CPP   Barrier        95.892700         93.425002
+CPP   SpinWait        4.374400          1.261009
+Go    Mutex           3.609500          2.411469
+Go    Semaphore      24.845300         23.366498
+Go    SpinLock        2.972800          1.934204
+Go    Monitor         3.405500          2.750737
+Go    Barrier         2.284900          1.557633
+Go    SpinWait        0.732400          0.022382
+
+BenchmarkDotNet v0.14.0, Alpine Linux v3.22
+QEMU TCG CPU version 2.5+, 1 CPU, 4 logical and 4 physical cores
+  [Host] : .NET 8.0.15 (8.0.1525.16413), X64 RyuJIT AVX2
+
+Job=InProcess  Toolchain=InProcessEmitToolchain  InvocationCount=1  
+IterationCount=5  UnrollFactor=1  WarmupCount=2  
+
+
+| Method | Lang | Mode      | Mean      | Error      | StdDev     | Median    |
+|------- |----- |---------- |----------:|-----------:|-----------:|----------:|
+| Run    | CPP  | Mutex     |  7.301 ms |  1.9270 ms |  0.2982 ms |  7.284 ms |
+| Run    | CPP  | Semaphore |  7.749 ms |  4.8913 ms |  1.2703 ms |  7.300 ms |
+| Run    | CPP  | SpinLock  |  8.912 ms |  5.8230 ms |  1.5122 ms |  9.236 ms |
+| Run    | CPP  | Monitor   | 17.392 ms |  4.3223 ms |  1.1225 ms | 17.353 ms |
+| Run    | CPP  | Barrier   | 26.704 ms | 65.9780 ms | 17.1343 ms | 34.861 ms |
+| Run    | CPP  | SpinWait  |  4.141 ms |  0.8917 ms |  0.2316 ms |  4.261 ms |
+| Run    | Go   | Mutex     |  3.358 ms |  2.3721 ms |  0.3671 ms |  3.526 ms |
+| Run    | Go   | Semaphore | 26.253 ms | 10.3593 ms |  2.6903 ms | 26.743 ms |
+| Run    | Go   | SpinLock  |  4.728 ms |  4.5119 ms |  1.1717 ms |  4.607 ms |
+| Run    | Go   | Monitor   |  3.750 ms |  0.6312 ms |  0.1639 ms |  3.722 ms |
+| Run    | Go   | Barrier   |  2.491 ms |  2.2655 ms |  0.5884 ms |  2.206 ms |
+| Run    | Go   | SpinWait  |  1.265 ms |  1.7951 ms |  0.2778 ms |  1.336 ms |
